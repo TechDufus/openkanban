@@ -89,13 +89,11 @@ homebrew_casks:
     directory: Casks
     homepage: https://github.com/TechDufus/openkanban
     description: TUI kanban board for orchestrating AI coding agents
-    url:
-      verified: github.com/TechDufus/openkanban
     binaries:
       - openkanban
     hooks:
       post:
-        install: |
-          if OS.mac?
-            system_command "/usr/bin/xattr", args: ["-dr", "com.apple.quarantine", "#{staged_path}/openkanban"]
+        install_steps: |
+          on_macos do
+            run "/usr/bin/xattr", args: ["-dr", "com.apple.quarantine", "{{ .StagedPath }}/openkanban"]
           end
