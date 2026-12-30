@@ -1,0 +1,3 @@
+- CI/operator evidence only: `.github/workflows/ci.yaml` checks Go 1.25 build, lint, race-enabled unit and integration tests, `version` and `--help` smoke tests, and `goreleaser check` on PRs to `main` and pushes there.
+- `auto-release.yaml` runs independently of CI on pushes to `main` touching `**.go` (including tests), root `go.mod` or `go.sum`. Docs, workflows and `.omp/robo` alone do not match.
+- Unless `git describe --exact-match HEAD` succeeds, the workflow pushes a patch tag and dispatches `release.yaml` for it. That workflow also accepts `v*` tag pushes and manual dispatch. GoReleaser publishes a GitHub release and updates the Homebrew cask in `TechDufus/homebrew-tap`.
