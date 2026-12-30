@@ -1,0 +1,2 @@
+[recipes.check]
+command = ["go", "vet", "./..."]

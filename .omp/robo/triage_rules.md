@@ -1,0 +1,4 @@
+- Ask for missing evidence: `openkanban version`, OS, and the shortest key or CLI sequence. For display issues, include terminal, dimensions and active mode.
+- Missing tickets? Distinguish a project/search filter from loss after restart. Check `OPENKANBAN_CONFIG_DIR`, then `XDG_CONFIG_HOME/openkanban`, then `~/.config/openkanban`. Ask which applies, not for the user's files.
+- Prioritize wrong-repository writes, lost tickets and uncommitted work. For deletion reports, distinguish ticket from project deletion and ask about dirty state and `cleanup` overrides. Defaults remove the worktree, keep the branch and disable forced removal.
+- Separate spawn failure from a missing status badge. Ask which agent/version, whether it runs standalone and whether its pane still takes input. `AgentNone` hides unknown status; it does not prove the process exited.
